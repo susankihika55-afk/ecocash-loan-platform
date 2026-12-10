@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Application</title>
+<style>
+* {box-sizing:border-box}
+body {
+margin:0;
+font-family:Arial,sans-serif;
+background:#f3f5f9;
+color:#26334a;
+}
+header {
+background:white;
+padding:20px;
+text-align:center;
+border-bottom:3px solid #0878c9;
+}
+header h2 {color:#0878c9}
+.container {
+max-width:480px;
+margin:25px auto;
+padding:25px;
+background:white;
+border-radius:14px;
+box-shadow:0 3px 15px #0001;
+}
+.progress {
+display:flex;
+justify-content:space-between;
+color:#0878c9;
+font-weight:bold;
+margin-bottom:25px;
+}
+label {
+display:block;
+margin-top:18px;
+font-weight:bold;
+}
+input,select {
+width:100%;
+padding:14px;
+margin-top:8px;
+border:1px solid #ddd;
+border-radius:8px;
+font-size:16px;
+}
+button {
+width:100%;
+padding:15px;
+margin-top:22px;
+border:0;
+border-radius:8px;
+color:white;
+background:linear-gradient(90deg,#0878c9,#7544d8);
+font-size:17px;
+font-weight:bold;
+}
+.step {display:none}
+.step.active {display:block}
+.previous {background:#777}
+</style>
+</head>
+<body>
+
+<header>
+<h2>INDEPENDENT LOAN PLATFORM</h2>
+<p>Loan Application</p>
+</header>
+
+<div class="container">
+
+<div class="progress">
+<span id="progressText">STEP 1 OF 3</span>
+<span>APPLICATION</span>
+</div>
+
+<form id="loanForm">
+
+<div class="step active">
+<h2>Loan Details</h2>
+
+<label>Loan Type</label>
+<select required>
+<option value="">Select loan type</option>
+<option>Personal Loan</option>
+<option>Business Loan</option>
+<option>Emergency Loan</option>
+</select>
+
+<label>Loan Amount (USD)</label>
+<input type="number" min="100" max="5000" required>
+
+<label>Loan Term</label>
+<select required>
+<option value="">Select term</option>
+<option>6 Months</option>
+<option>12 Months</option>
+<option>24 Months</option>
+<option>36 Months</option>
+<option>48 Months</option>
+<option>60 Months</option>
+</select>
+
+<label>Purpose of Loan</label>
+<select required>
+<option value="">Select purpose</option>
+<option>Business</option>
+<option>Education</option>
+<option>Medical</option>
+<option>Personal</option>
+<option>Other</option>
+</select>
+
+<button type="button" onclick="nextStep()">Next Step</button>
+</div>
+
+<div class="step">
+<h2>Personal Information</h2>
+
+<label>First Name</label>
+<input type="text" required>
+
+<label>Last Name</label>
+<input type="text" required>
+
+<label>Email Address</label>
+<input type="email" required>
+
+<label>Phone Number</label>
+<input type="tel" required>
+
+<label>Country</label>
+<select required>
+<option value="">Select country</option>
+<option>Kenya</option>
+<option>Uganda</option>
+<option>Tanzania</option>
+<option>Zimbabwe</option>
+</select>
+
+<button type="button" class="previous" onclick="previousStep()">Previous</button>
+<button type="button" onclick="nextStep()">Next Step</button>
+</div>
+
+<div class="step">
+<h2>Employment Information</h2>
+
+<label>Employment Status</label>
+<select required>
+<option value="">Select status</option>
+<option>Employed</option>
+<option>Self-employed</option>
+<option>Business Owner</option>
+<option>Unemployed</option>
+</select>
+
+<label>Annual Income (USD)</label>
+<input type="number" min="0" required>
+
+<button type="button" class="previous" onclick="previousStep()">Previous</button>
+<button type="submit">Submit Application</button>
+</div>
+
+</form>
+</div>
+
+<script>
+let currentStep=0;
+const steps=document.querySelectorAll(".step");
+
+function showStep(){
+steps.forEach((step,index)=>{
+step.classList.toggle("active",index===currentStep);
+});
+document.getElementById("progressText").textContent=
+"STEP "+(currentStep+1)+" OF 3";
+}
+
+function nextStep(){
+const inputs=steps[currentStep].querySelectorAll("input,select");
+for(const input of inputs){
+if(!input.checkValidity()){
+input.reportValidity();
+return;
+}
+}
+if(currentStep<2){
+currentStep++;
+showStep();
+}
+}
+
+function previousStep(){
+if(currentStep>0){
+currentStep--;
+showStep();
+}
+}
+
+document.getElementById("loanForm").addEventListener("submit",function(e){
+e.preventDefault();
+alert("Application form completed. Secure submission will be connected next.");
+});
+</script>
+
+</body>
+</html>
