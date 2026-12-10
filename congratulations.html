@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Approval Status</title>
+
+<style>
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #f3f5f9;
+color: #26334a;
+}
+
+header {
+background: white;
+padding: 22px;
+text-align: center;
+border-bottom: 3px solid #0878c9;
+}
+
+header h2 {
+color: #0878c9;
+margin: 0;
+}
+
+.container {
+max-width: 460px;
+margin: 40px auto;
+padding: 30px 24px;
+background: white;
+border-radius: 14px;
+text-align: center;
+box-shadow: 0 3px 15px #0001;
+}
+
+.success-icon {
+width: 75px;
+height: 75px;
+line-height: 75px;
+border-radius: 50%;
+background: #e2f8e9;
+color: #20a65a;
+font-size: 45px;
+margin: 0 auto 20px;
+}
+
+h1 {
+color: #20a65a;
+font-size: 26px;
+}
+
+p {
+color: #667085;
+line-height: 1.6;
+}
+
+.loan-box {
+background: #eef6ff;
+padding: 20px;
+border-radius: 10px;
+margin-top: 25px;
+}
+
+.amount {
+font-size: 32px;
+font-weight: bold;
+color: #0878c9;
+}
+
+.countdown {
+font-size: 35px;
+font-weight: bold;
+color: #7544d8;
+margin-top: 15px;
+}
+
+.status {
+padding: 12px;
+background: #fff4df;
+border-radius: 8px;
+color: #946200;
+font-weight: bold;
+}
+
+footer {
+text-align: center;
+font-size: 12px;
+padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>INDEPENDENT LOAN PLATFORM</h2>
+<p>Application Status</p>
+</header>
+
+<div class="container">
+
+<div id="pending">
+<h1>Approval Pending</h1>
+<p>
+Your application has not yet received final administrator approval.
+Please check again later.
+</p>
+<div class="status">Awaiting approval</div>
+</div>
+
+<div id="approved" hidden>
+
+<div class="success-icon">✓</div>
+
+<h1>Congratulations!</h1>
+
+<p>
+Your loan application has been approved by our administrator.
+</p>
+
+<div class="loan-box">
+
+<p>Approved Loan Amount</p>
+
+<div class="amount" id="amount">$0.00</div>
+
+<p>Security Deposit: 0%</p>
+
+</div>
+
+<p>Application status: APPROVED</p>
+
+<p>Page countdown</p>
+
+<div class="countdown" id="timer">90</div>
+
+<p>seconds remaining</p>
+
+</div>
+
+</div>
+
+<footer>
+Independent lending service.
+Not affiliated with official EcoCash services.
+</footer>
+
+<script>
+/*
+Approval details must be supplied by the
+secure backend after administrator approval.
+*/
+
+async function loadApproval() {
+
+try {
+
+const response = await fetch(
+"/api/application/status",
+{
+credentials: "same-origin"
+}
+);
+
+if (!response.ok) {
+throw new Error("Approval unavailable");
+}
+
+const data = await response.json();
+
+if (data.status !== "approved") {
+return;
+}
+
+if (
+typeof data.approvedAmount !== "number" ||
+data.approvedAmount <= 0
+) {
+return;
+}
+
+document.getElementById("pending").hidden = true;
+document.getElementById("approved").hidden = false;
+
+document.getElementById("amount").textContent =
+"$" + data.approvedAmount.toFixed(2);
+
+let seconds = 90;
+
+const timer = document.getElementById("timer");
+
+const interval = setInterval(() => {
+
+seconds--;
+
+timer.textContent = seconds;
+
+if (seconds <= 0) {
+clearInterval(interval);
+timer.textContent = "00";
+}
+
+}, 1000);
+
+} catch (error) {
+console.log("Approval status unavailable.");
+}
+
+}
+
+loadApproval();
+</script>
+
+</body>
+</html>
