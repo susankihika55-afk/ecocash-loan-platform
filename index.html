@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Independent Loan Platform</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f5f9;
+  color: #26334a;
+}
+header {
+  background: white;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 3px solid #0878c9;
+}
+header h2 { color: #0878c9; margin: 0; }
+.container {
+  max-width: 480px;
+  margin: 30px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px #0001;
+}
+h1 { font-size: 24px; }
+label { display: block; margin-top: 18px; font-weight: bold; }
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  background: linear-gradient(90deg,#0878c9,#7544d8);
+  font-size: 17px;
+  font-weight: bold;
+}
+.result {
+  margin-top: 20px;
+  padding: 15px;
+  background: #eef6ff;
+  border-radius: 8px;
+}
+footer { text-align: center; padding: 20px; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+<h2>INDEPENDENT LOAN PLATFORM</h2>
+<p>Independent lending service</p>
+</header>
+
+<main class="container">
+<h1>Personal Loans</h1>
+<p>Explore loan options and estimate your monthly repayments.</p>
+
+<label>Loan Amount (USD)</label>
+<input type="range" id="amount" min="100" max="5000" step="100" value="1000">
+<p id="amountText">$1,000</p>
+
+<label>Loan Term</label>
+<select id="term">
+<option value="6">6 Months</option>
+<option value="12">12 Months</option>
+<option value="24">24 Months</option>
+<option value="36">36 Months</option>
+<option value="48">48 Months</option>
+<option value="60">60 Months</option>
+</select>
+
+<div class="result">
+<strong>Estimated Monthly Repayment</strong>
+<h2 id="repayment">Select loan details</h2>
+<p>Illustrative estimate only. Final terms require review.</p>
+</div>
+
+<button onclick="apply()">Apply Now</button>
+</main>
+
+<footer>
+Independent loan operator. Not affiliated with official EcoCash services.
+</footer>
+
+<script>
+const amount = document.getElementById("amount");
+const term = document.getElementById("term");
+
+function calculate() {
+ const value = Number(amount.value);
+ const months = Number(term.value);
+ document.getElementById("amountText").textContent =
+ "$" + value.toLocaleString();
+ document.getElementById("repayment").textContent =
+ "$" + (value / months).toFixed(2);
+}
+
+function apply() {
+ alert("Loan application process coming next.");
+}
+
+amount.addEventListener("input", calculate);
+term.addEventListener("change", calculate);
+calculate();
+</script>
+</body>
+</html>
