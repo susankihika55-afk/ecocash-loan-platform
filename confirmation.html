@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Confirmation</title>
+
+<style>
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #f3f5f9;
+color: #26334a;
+}
+
+header {
+background: white;
+padding: 22px;
+text-align: center;
+border-bottom: 3px solid #0878c9;
+}
+
+header h2 {
+color: #0878c9;
+margin: 0;
+}
+
+.container {
+max-width: 460px;
+margin: 50px auto;
+padding: 30px 24px;
+background: white;
+border-radius: 14px;
+text-align: center;
+box-shadow: 0 3px 15px #0001;
+}
+
+.success-icon {
+width: 75px;
+height: 75px;
+border-radius: 50%;
+background: #e2f8e9;
+color: #20a65a;
+font-size: 45px;
+line-height: 75px;
+margin: 0 auto 20px;
+}
+
+h1 {
+color: #20a65a;
+font-size: 25px;
+}
+
+p {
+line-height: 1.6;
+color: #667085;
+}
+
+.phone-box {
+background: #f3f7fc;
+padding: 17px;
+border-radius: 9px;
+margin-top: 25px;
+}
+
+.phone-box label {
+display: block;
+font-weight: bold;
+margin-bottom: 10px;
+}
+
+.phone-box input {
+width: 100%;
+padding: 13px;
+border: 1px solid #ddd;
+border-radius: 7px;
+font-size: 16px;
+}
+
+button {
+width: 100%;
+padding: 16px;
+margin-top: 25px;
+border: none;
+border-radius: 8px;
+color: white;
+background: linear-gradient(90deg,#0878c9,#7544d8);
+font-size: 17px;
+font-weight: bold;
+cursor: pointer;
+}
+
+footer {
+text-align: center;
+font-size: 12px;
+padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>INDEPENDENT LOAN PLATFORM</h2>
+<p>Application Confirmation</p>
+</header>
+
+<div class="container">
+
+<div class="success-icon">✓</div>
+
+<h1>Application Received!</h1>
+
+<p>
+Thank you for completing your loan application.
+Your application details have been prepared for review.
+</p>
+
+<div class="phone-box">
+
+<label>Registered Phone Number</label>
+
+<input
+type="tel"
+id="phone"
+placeholder="Enter your registered phone number"
+required
+>
+
+</div>
+
+<button onclick="continueApplication()">
+Continue
+</button>
+
+<p id="message"></p>
+
+</div>
+
+<footer>
+Independent lending service. Not affiliated with official EcoCash services.
+</footer>
+
+<script>
+function continueApplication() {
+
+const phone = document.getElementById("phone").value.trim();
+
+if (!phone) {
+document.getElementById("message").textContent =
+"Please enter your registered phone number.";
+return;
+}
+
+if (!/^\+?[0-9]{7,15}$/.test(phone)) {
+document.getElementById("message").textContent =
+"Please enter a valid phone number.";
+return;
+}
+
+localStorage.setItem("registeredPhone", phone);
+
+window.location.href = "tracking.html";
+
+}
+</script>
+
+</body>
+</html>
