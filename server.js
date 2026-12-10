@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const express = require("express");
@@ -286,6 +287,11 @@ app.post(
     }
   }
 );
+
+// Serve CSS stylesheet
+app.get("/style.css", (req, res) => {
+  res.sendFile(path.join(__dirname, "style.css"));
+});
 
 // Serve website pages
 const pages = [
